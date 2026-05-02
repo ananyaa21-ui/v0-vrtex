@@ -18,32 +18,32 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-lg">V</span>
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 h-14 md:h-16 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-1.5 md:gap-2">
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-primary flex items-center justify-center">
+            <span className="text-primary-foreground font-bold text-base md:text-lg">V</span>
           </div>
-          <span className="font-bold text-xl text-foreground">VRTEX</span>
+          <span className="font-bold text-lg md:text-xl text-foreground">VRTEX</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <Button variant="ghost" asChild>
+        <div className="hidden md:flex items-center gap-2 lg:gap-3">
+          <Button variant="ghost" asChild className="text-sm">
             <Link href="#contact">Partner With Us</Link>
           </Button>
-          <Button asChild>
+          <Button asChild className="text-sm">
             <Link href="#contact">Join Program</Link>
           </Button>
         </div>
@@ -51,30 +51,30 @@ export function Header() {
         {/* Mobile Navigation */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-6 w-6" />
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+              <Menu className="h-5 w-5" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-72">
-            <nav className="flex flex-col gap-4 mt-8">
+          <SheetContent side="right" className="w-64">
+            <nav className="flex flex-col gap-3 mt-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-lg font-medium text-foreground hover:text-primary transition-colors"
+                  className="text-sm font-medium text-foreground hover:text-primary transition-colors"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
                 </Link>
               ))}
-              <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">
-                <Button variant="outline" asChild>
+              <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-border">
+                <Button variant="outline" asChild className="text-xs h-9">
                   <Link href="#contact" onClick={() => setOpen(false)}>
                     Partner With Us
                   </Link>
                 </Button>
-                <Button asChild>
+                <Button asChild className="text-xs h-9">
                   <Link href="#contact" onClick={() => setOpen(false)}>
                     Join Program
                   </Link>
