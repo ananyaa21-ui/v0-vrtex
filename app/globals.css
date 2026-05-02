@@ -127,4 +127,88 @@
 
 html {
   scroll-behavior: smooth;
+  --primary-rgb: 0.55, 0.18, 195;
+  --accent-rgb: 0.65, 0.15, 180;
+}
+
+/* VR-inspired cursor glow effect */
+@media (hover: hover) {
+  .vr-cursor-glow {
+    cursor: none;
+  }
+}
+
+/* Scan line animation for VR effect */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Pulse animation for interactive elements */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px 0 rgba(var(--primary-rgb), 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(var(--primary-rgb), 0.4);
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Grid fade animation */
+@keyframes grid-fade {
+  0% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.05;
+  }
+  100% {
+    opacity: 0.02;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* 3D card perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* VR grid background */
+.vr-grid {
+  background-image: 
+    linear-gradient(to right, rgba(var(--primary-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--primary-rgb), 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
